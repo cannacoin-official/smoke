@@ -1,32 +1,32 @@
 #!/usr/bin/env bash
 #
-#  smoked The smoke more server.
+#  stoned The stone server.
 #
 #
 # chkconfig: 345 80 20
-# description: smoked
-# processname: smoked
+# description: stoned
+# processname: stoned
 #
 
 # Source function library.
 . /etc/init.d/functions
 
-# you can override defaults in /etc/sysconfig/smoked, see below
-if [ -f /etc/sysconfig/smoked ]; then
-        . /etc/sysconfig/smoked
+# you can override defaults in /etc/sysconfig/stoned, see below
+if [ -f /etc/sysconfig/stoned ]; then
+        . /etc/sysconfig/stoned
 fi
 
 RETVAL=0
 
-prog=smoked
-# you can override the lockfile via BLACKMORED_LOCKFILE in /etc/sysconfig/smoked
-lockfile=${BLACKMORED_LOCKFILE-/var/lock/subsys/smoked}
+prog=stoned
+# you can override the lockfile via BLACKMORED_LOCKFILE in /etc/sysconfig/stoned
+lockfile=${BLACKMORED_LOCKFILE-/var/lock/subsys/stoned}
 
-# smoked defaults to /usr/bin/smoked, override with BLACKMORED_BIN
-smoked=${BLACKMORED_BIN-/usr/bin/smoked}
+# stoned defaults to /usr/bin/stoned, override with BLACKMORED_BIN
+stoned=${BLACKMORED_BIN-/usr/bin/stoned}
 
-# smoked opts default to -disablewallet, override with BLACKMORED_OPTS
-smoked_opts=${BLACKMORED_OPTS--disablewallet}
+# stoned opts default to -disablewallet, override with BLACKMORED_OPTS
+stoned_opts=${BLACKMORED_OPTS--disablewallet}
 
 start() {
     echo -n $"Starting $prog: "

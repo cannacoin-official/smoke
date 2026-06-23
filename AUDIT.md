@@ -68,7 +68,7 @@
 
 - **Severity:** Medium
 - **Location:** `src/httpserver.cpp:311,361`, `src/init.cpp:194,610`
-- **Description:** Thread names like "smoke-http", "smoke-httpworker", "smoke-shutoff", "smoke-loadblk" are visible via `/proc` on Linux, revealing internal daemon architecture to local users.
+- **Description:** Thread names like "stone-http", "stone-httpworker", "stone-shutoff", "stone-loadblk" are visible via `/proc` on Linux, revealing internal daemon architecture to local users.
 - **Fix Applied:** Renamed to use generic "stone-" prefix (as part of rebranding). Thread names are informational but should not reveal unnecessary detail.
 
 ---

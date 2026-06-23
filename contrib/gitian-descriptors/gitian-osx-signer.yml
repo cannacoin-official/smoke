@@ -1,5 +1,5 @@
 ---
-name: "smoke-dmg-signer"
+name: "stone-dmg-signer"
 distro: "ubuntu"
 suites:
 - "focal"
@@ -42,9 +42,9 @@ script: |
   export PATH="$HOME/.local/bin":$PATH
   cd ..
 
-  UNSIGNED_TARBALL=smoke-osx-unsigned.tar.gz
-  UNSIGNED_APP=dist/Smoke-Qt.app
-  SIGNED=smoke-osx-signed.dmg
+  UNSIGNED_TARBALL=stone-osx-unsigned.tar.gz
+  UNSIGNED_APP=dist/Stone-Qt.app
+  SIGNED=stone-osx-signed.dmg
 
   tar -xf ${UNSIGNED_TARBALL}
   OSX_VOLNAME="$(cat osx_volname)"

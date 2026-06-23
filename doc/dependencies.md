@@ -1,7 +1,7 @@
 Dependencies
 ============
 
-These are the dependencies currently used by Smoke. You can find instructions for installing them in the `build-*.md` file for your platform.
+These are the dependencies currently used by Stone. You can find instructions for installing them in the `build-*.md` file for your platform.
 
 | Dependency | Version used | Minimum required | CVEs | Shared | [Bundled Qt library](https://doc.qt.io/qt-5/configure-options.html#third-party-libraries) |
 | --- | --- | --- | --- | --- | --- |
@@ -32,6 +32,6 @@ These are the dependencies currently used by Smoke. You can find instructions fo
 Human help is also available from the following channels:
 
 Discord  - https://discord.gg/hjNUgWD
-Telegram - https://t.me/smokenl
-Keybase  - https://keybase.io/team/smoke/
+Telegram - https://t.m./stonenl
+Keybase  - https://keybase.io/tea./stone/
 

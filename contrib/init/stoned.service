@@ -1,37 +1,37 @@
 # It is not recommended to modify this file in-place, because it will
 # be overwritten during package upgrades. If you want to add further
 # options or overwrite existing ones then use
-# $ systemctl edit smoked.service
+# $ systemctl edit stoned.service
 # See "man systemd.service" for details.
 
 # Note that almost all daemon options could be specified in
-# /etc/smoke/smoke.conf, but keep in mind those explicitly
+# /etc/stone/stone.conf, but keep in mind those explicitly
 # specified as arguments in ExecStart= will override those in the
 # config file.
 
 [Unit]
-Description=Smoke daemon
-Documentation=https://github.com/grasshaussoftware/smoke/blob/master/doc/init.md
+Description=Stone daemon
+Documentation=https://github.com/cannacoin-official/cannacoin-stone/blob/master/doc/init.md
 
 # https://www.freedesktop.org/wiki/Software/systemd/NetworkTarget/
 After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/bin/smoked -daemonwait \
-                            -pid=/run/smoked/smoked.pid \
-                            -conf=/etc/smoke/smoke.conf \
-                            -datadir=/var/lib/smoked
+ExecStart=/usr/bin/stoned -daemonwait \
+                            -pid=/run/stoned/stoned.pid \
+                            -conf=/etc/stone/stone.conf \
+                            -datadir=/var/lib/stoned
 
 # Make sure the config directory is readable by the service user
 PermissionsStartOnly=true
-ExecStartPre=/bin/chgrp smoke /etc/smoke
+ExecStartPre=/bin/chgrp stone /etc/stone
 
 # Process management
 ####################
 
 Type=forking
-PIDFile=/run/smoked/smoked.pid
+PIDFile=/run/stoned/stoned.pid
 Restart=on-failure
 TimeoutStartSec=infinity
 TimeoutStopSec=600
@@ -39,20 +39,20 @@ TimeoutStopSec=600
 # Directory creation and permissions
 ####################################
 
-# Run as smoke:smoke
-User=smoke
-Group=smoke
+# Run as stone:stone
+User=stone
+Group=stone
 
-# /run/smoked
-RuntimeDirectory=smoked
+# /run/stoned
+RuntimeDirectory=stoned
 RuntimeDirectoryMode=0710
 
-# /etc/smoke
-ConfigurationDirectory=smoke
+# /etc/stone
+ConfigurationDirectory=stone
 ConfigurationDirectoryMode=0710
 
-# /var/lib/smoked
-StateDirectory=smoked
+# /var/lib/stoned
+StateDirectory=stoned
 StateDirectoryMode=0710
 
 # Hardening measures

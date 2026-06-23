@@ -115,7 +115,7 @@
     </message>
     <message>
         <source>Bitcoin</source>
-        <translation>Smoke</translation>
+        <translation>Stone</translation>
     </message>
     <message>
         <source>Wallet</source>
@@ -485,7 +485,7 @@
     </message>
     <message>
         <source>Bitcoin Core</source>
-        <translation>Smoke</translation>
+        <translation>Stone</translation>
     </message>
     <message>
         <source>Information</source>

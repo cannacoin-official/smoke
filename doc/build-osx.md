@@ -24,17 +24,17 @@ In case you want to build the disk image with `make deploy` (.dmg / optional), y
 
 NOTE: Building with Qt4 is still supported, however, could result in a broken UI. Building with Qt5 is recommended.
 
-Build Smoke
+Build Stone
 ------------------------
 
-1. Clone the smoke source code and cd into `smoke`
+1. Clone the stone source code and cd into `stone`
 
-        git clone https://github.com/grasshaussoftware/smoke/
-        cd smoke
+        git clone https://github.com/cannacoin-official/cannacoin-stone/
+        cd stone
 
-2.  Build smoke:
+2.  Build stone:
 
-    Configure and build the headless smoke binaries as well as the GUI (if Qt is found).
+    Configure and build the headless stone binaries as well as the GUI (if Qt is found).
 
     You can disable the GUI build by passing `--without-gui` to configure.
 
@@ -53,37 +53,37 @@ Build Smoke
 Running
 -------
 
-Smoke is now available at `./src/smoked`
+Stone is now available at `./src/stoned`
 
 Before running, it's recommended you create an RPC configuration file.
 
-    echo -e "rpcuser=smokerpc\nrpcpassword=$(xxd -l 16 -p /dev/urandom)" > "/Users/${USER}/Library/Application Support/Smoke/smoke.conf"
+    echo -e "rpcuser=stonerpc\nrpcpassword=$(xxd -l 16 -p /dev/urandom)" > "/Users/${USER}/Library/Application Support/Stone/stone.conf"
 
-    chmod 600 "/Users/${USER}/Library/Application Support/Smoke/smoke.conf"
+    chmod 600 "/Users/${USER}/Library/Application Support/Stone/stone.conf"
 
-The first time you run smoked, it will start downloading the blockchain. This process could take several hours.
+The first time you run stoned, it will start downloading the blockchain. This process could take several hours.
 
 You can monitor the download process by looking at the debug.log file:
 
-    tail -f $HOME/Library/Application\ Support/Smoke/debug.log
+    tail -f $HOME/Library/Application\ Support/Stone/debug.log
 
 Other commands:
 -------
 
-    ./src/smoked -daemon # Starts the smoke daemon.
-    ./src/smoke-cli --help # Outputs a list of command-line options.
-    ./src/smoke-cli help # Outputs a list of RPC commands when the daemon is running.
+    ./src/stoned -daemon # Starts the stone daemon.
+    ./src/stone-cli --help # Outputs a list of command-line options.
+    ./src/stone-cli help # Outputs a list of RPC commands when the daemon is running.
 
 Using Qt Creator as IDE
 ------------------------
-You can use Qt Creator as an IDE, for smoke development.
+You can use Qt Creator as an IDE, for stone development.
 Download and install the community edition of [Qt Creator](https://www.qt.io/download/).
 Uncheck everything except Qt Creator during the installation process.
 
 1. Make sure you installed everything through Homebrew mentioned above
 2. Do a proper ./configure --enable-debug
 3. In Qt Creator do "New Project" -> Import Project -> Import Existing Project
-4. Enter "smoke-qt" as project name, enter src/qt as location
+4. Enter "stone-qt" as project name, enter src/qt as location
 5. Leave the file selection as it is
 6. Confirm the "summary page"
 7. In the "Projects" tab select "Manage Kits..."

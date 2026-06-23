@@ -9,7 +9,7 @@
 #include <vector>
 
 /**
- * CBaseChainParams defines the base parameters (shared between smoke-cli and smoked)
+ * CBaseChainParams defines the base parameters (shared between stone-cli and stoned)
  * of a given instance of the Bitcoin system.
  */
 class CBaseChainParams

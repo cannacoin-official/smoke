@@ -10,10 +10,10 @@
 
 /**
  * Name of client reported in the 'version' message. Report the same name
- * for both smoked and smoke-qt, to make it harder for attackers to
+ * for both stoned and stone-qt, to make it harder for attackers to
  * target servers or GUI users specifically.
  */
-const std::string CLIENT_NAME("Smoke");
+const std::string CLIENT_NAME("Stone");
 
 /**
  * Client version number

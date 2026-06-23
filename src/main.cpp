@@ -64,7 +64,7 @@
 using namespace std;
 
 #if defined(NDEBUG)
-# error "Smoke cannot be compiled without assertions."
+# error "Stone cannot be compiled without assertions."
 #endif
 
 /**
@@ -128,7 +128,7 @@ static void CheckBlockIndex(const Consensus::Params& consensusParams);
 /** Constant stuff for coinbase transactions we create: */
 CScript COINBASE_FLAGS;
 
-const string strMessageMagic = "Smoke Signed Message:\n";
+const string strMessageMagic = "Stone Signed Message:\n";
 
 // Internal stuff
 namespace {
@@ -1215,7 +1215,7 @@ bool AcceptToMemoryPoolWorker(CTxMemPool& pool, CValidationState& state, const C
     if (pfMissingInputs)
         *pfMissingInputs = false;
 
-    // Smoke: Limit dust
+    // Stone: Limit dust
     int dust_tx_count = 0;
     CAmount min_dust = 100000;
     BOOST_FOREACH(const CTxOut& txout, tx.vout) {
@@ -1342,7 +1342,7 @@ bool AcceptToMemoryPoolWorker(CTxMemPool& pool, CValidationState& state, const C
         CAmount nValueOut = tx.GetValueOut();
         CAmount nFees = nValueIn-nValueOut;
 
-        // Smoke: Minimum fee check
+        // Stone: Minimum fee check
         if (chainparams.GetConsensus().IsProtocolV3_1(tx.nTime ? tx.nTime : GetAdjustedTime()) && nFees < GetMinFee(tx, tx.nTime ? tx.nTime : GetAdjustedTime()))
             return state.Invalid(false, REJECT_INSUFFICIENTFEE, "fee is below minimum");
 
@@ -2054,7 +2054,7 @@ bool CheckTxInputs(const CTransaction& tx, CValidationState& state, const CCoins
                 return state.DoS(100, error("CheckInputs(): nFees out of range"),
                                     REJECT_INVALID, "bad-txns-fee-outofrange");
 
-            // Smoke: Minimum fee check
+            // Stone: Minimum fee check
             if (params.IsProtocolV3_1(nTimeTx) && nFees < GetMinFee(tx, nTimeTx))
                 return state.DoS(100, error("CheckInputs(): nFees below minimum"),
                                     REJECT_INVALID, "bad-txns-fee-not-enough");
@@ -2332,7 +2332,7 @@ bool FindUndoPos(CValidationState &state, int nFile, CDiskBlockPos &pos, unsigne
 static CCheckQueue<CScriptCheck> scriptcheckqueue(128);
 
 void ThreadScriptCheck() {
-    RenameThread("smoke-scriptch");
+    RenameThread("stone-scriptch");
     scriptcheckqueue.Thread();
 }
 
@@ -2473,9 +2473,9 @@ bool ConnectBlock(const CBlock& block, CValidationState& state, CBlockIndex* pin
 
     // BIP66 is always active
     flags |= SCRIPT_VERIFY_DERSIG;
-    // Smoke also requires DER encoding of pubkeys
+    // Stone also requires DER encoding of pubkeys
     flags |= SCRIPT_VERIFY_DERKEY;
-    // Smoke also requires low S in sigs
+    // Stone also requires low S in sigs
     flags |= SCRIPT_VERIFY_LOW_S;
 
     // Start enforcing CHECKLOCKTIMEVERIFY, (BIP65) since protocol v3
@@ -3804,7 +3804,7 @@ bool SignBlock(CBlock& block, CWallet& wallet, int64_t& nFees)
     return false;
 }
 
-// Smoke: GetMinFee
+// Stone: GetMinFee
 CAmount GetMinFee(const CTransaction& tx, unsigned int nTimeTx)
 {
     size_t nBytes = ::GetSerializeSize(tx, SER_NETWORK, PROTOCOL_VERSION);

@@ -2,26 +2,26 @@
 
 # backward compatibility for existing gentoo layout 
 #
-if [ -d "/var/lib/smoke/.smoke" ]; then
-	BLACKMORED_DEFAULT_DATADIR="/var/lib/smoke/.smoke"
+if [ -d "/var/lib/stone/.stone" ]; then
+	BLACKMORED_DEFAULT_DATADIR="/var/lib/stone/.stone"
 else
-	BLACKMORED_DEFAULT_DATADIR="/var/lib/smoked"
+	BLACKMORED_DEFAULT_DATADIR="/var/lib/stoned"
 fi
 
-BLACKMORED_CONFIGFILE=${BLACKMORED_CONFIGFILE:-/etc/smoke/smoke.conf}
-BLACKMORED_PIDDIR=${BLACKMORED_PIDDIR:-/var/run/smoked}
-BLACKMORED_PIDFILE=${BLACKMORED_PIDFILE:-${BLACKMORED_PIDDIR}/smoked.pid}
+BLACKMORED_CONFIGFILE=${BLACKMORED_CONFIGFILE:-/etc/stone/stone.conf}
+BLACKMORED_PIDDIR=${BLACKMORED_PIDDIR:-/var/run/stoned}
+BLACKMORED_PIDFILE=${BLACKMORED_PIDFILE:-${BLACKMORED_PIDDIR}/stoned.pid}
 BLACKMORED_DATADIR=${BLACKMORED_DATADIR:-${BLACKMORED_DEFAULT_DATADIR}}
-BLACKMORED_USER=${BLACKMORED_USER:-${BITCOIN_USER:-smoke}}
-BLACKMORED_GROUP=${BLACKMORED_GROUP:-smoke}
-BLACKMORED_BIN=${BLACKMORED_BIN:-/usr/bin/smoked}
+BLACKMORED_USER=${BLACKMORED_USER:-${BITCOIN_USER:-stone}}
+BLACKMORED_GROUP=${BLACKMORED_GROUP:-stone}
+BLACKMORED_BIN=${BLACKMORED_BIN:-/usr/bin/stoned}
 BLACKMORED_NICE=${BLACKMORED_NICE:-${NICELEVEL:-0}}
 BLACKMORED_OPTS="${BLACKMORED_OPTS:-${BITCOIN_OPTS}}"
 
-name="Smoke Daemon"
-description="Smoke cryptocurrency P2P network daemon"
+name="Stone Daemon"
+description="Stone cryptocurrency P2P network daemon"
 
-command="/usr/bin/smoked"
+command="/usr/bin/stoned"
 command_args="-pid=\"${BLACKMORED_PIDFILE}\" \
 		-conf=\"${BLACKMORED_CONFIGFILE}\" \
 		-datadir=\"${BLACKMORED_DATADIR}\" \
@@ -72,7 +72,7 @@ checkconfig()
 	if grep -qs '^rpcuser=' "${BLACKMORED_CONFIGFILE}" && \
 		! grep -qs '^rpcpassword=' "${BLACKMORED_CONFIGFILE}" ; then
 		eerror ""
-		eerror "ERROR: You must set a secure rpcpassword to run smoked."
+		eerror "ERROR: You must set a secure rpcpassword to run stoned."
 		eerror "The setting must appear in ${BLACKMORED_CONFIGFILE}"
 		eerror ""
 		eerror "This password is security critical to securing wallets "
@@ -85,8 +85,8 @@ checkconfig()
 		eerror "It is recommended that you also set alertnotify so you are "
 		eerror "notified of problems:"
 		eerror ""
-		eerror "ie: alertnotify=echo %%s | mail -s \"Smoke Alert\"" \
-			"team@smoke.org"
+		eerror "ie: alertnotify=echo %%s | mail -s \"Stone Alert\"" \
+			"team@stone.org"
 		eerror ""
 		return 1
 	fi

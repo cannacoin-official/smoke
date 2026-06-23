@@ -10,7 +10,7 @@
 #  spendfrom.py  # Lists available funds
 #  spendfrom.py --from=ADDRESS --to=ADDRESS --amount=11.00
 #
-# Assumes it will talk to a smoked or Smoke-Qt running
+# Assumes it will talk to a stoned or Stone-Qt running
 # on localhost.
 #
 # Depends on jsonrpc
@@ -36,12 +36,12 @@ def check_json_precision():
         raise RuntimeError("JSON encode/decode loses precision")
 
 def determine_db_dir():
-    """Return the default location of the smoke data directory"""
+    """Return the default location of the stone data directory"""
     if platform.system() == "Darwin":
-        return os.path.expanduser("~/Library/Application Support/Smoke/")
+        return os.path.expanduser("~/Library/Application Support/Stone/")
     elif platform.system() == "Windows":
-        return os.path.join(os.environ['APPDATA'], "Smoke")
-    return os.path.expanduser("~/.smoke")
+        return os.path.join(os.environ['APPDATA'], "Stone")
+    return os.path.expanduser("~/.stone")
 
 def read_bitcoin_config(dbdir):
     """Read the bitcoin.conf file from dbdir, returns dictionary of settings"""

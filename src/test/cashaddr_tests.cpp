@@ -46,8 +46,8 @@ bool CaseInsensitiveEqual(const std::string &s1, const std::string &s2)
 BOOST_AUTO_TEST_CASE(cashaddr_testvectors_valid)
 {
     static const std::string CASES[] = {
-        "prefix:x64nx6hz", "PREFIX:X64NX6HZ", "p:gpf8m4h7", "smoke:qpzry9x8gf2tvdw0s3jn54khce6mua7lcw20ayyn",
-        "smoketest:testnetaddress4d6njnut", "smokereg:555555555555555555555555555555555555555555555udxmlmrz",
+        "prefix:x64nx6hz", "PREFIX:X64NX6HZ", "p:gpf8m4h7", "stone:qpzry9x8gf2tvdw0s3jn54khce6mua7lcw20ayyn",
+        "stonetest:testnetaddress4d6njnut", "stonereg:555555555555555555555555555555555555555555555udxmlmrz",
     };
 
     for (const std::string &str : CASES)
@@ -64,8 +64,8 @@ BOOST_AUTO_TEST_CASE(cashaddr_testvectors_invalid)
 {
     static const std::string CASES[] = {
         "prefix:x32nx6hz", "prEfix:x64nx6hz", "prefix:x64nx6Hz", "pref1x:6m8cxv73", "prefix:", ":u9wsx07j",
-        "smokereg:555555555555555555x55555555555555555555555555udxmlmrz",
-        "smokereg:555555555555555555555555555555551555555555555udxmlmrz", "pre:fix:x32nx6hz", "prefixx64nx6hz",
+        "stonereg:555555555555555555x55555555555555555555555555udxmlmrz",
+        "stonereg:555555555555555555555555555555551555555555555udxmlmrz", "pre:fix:x32nx6hz", "prefixx64nx6hz",
     };
 
     for (const std::string &str : CASES)
@@ -94,9 +94,9 @@ BOOST_AUTO_TEST_CASE(cashaddr_rawencode)
 BOOST_AUTO_TEST_CASE(cashaddr_testvectors_noprefix)
 {
     static const std::pair<std::string, std::string> CASES[] = {
-        {"smoke", "qpzry9x8gf2tvdw0s3jn54khce6mua7lcw20ayyn"}, {"prefix", "x64nx6hz"}, {"PREFIX", "X64NX6HZ"},
-        {"p", "gpf8m4h7"}, {"smoke", "qpzry9x8gf2tvdw0s3jn54khce6mua7lcw20ayyn"},
-        {"smoketest", "testnetaddress4d6njnut"}, {"smokereg", "555555555555555555555555555555555555555555555udxmlmrz"},
+        {"stone", "qpzry9x8gf2tvdw0s3jn54khce6mua7lcw20ayyn"}, {"prefix", "x64nx6hz"}, {"PREFIX", "X64NX6HZ"},
+        {"p", "gpf8m4h7"}, {"stone", "qpzry9x8gf2tvdw0s3jn54khce6mua7lcw20ayyn"},
+        {"stonetest", "testnetaddress4d6njnut"}, {"stonereg", "555555555555555555555555555555555555555555555udxmlmrz"},
     };
 
     for (const std::pair<std::string, std::string> &c : CASES)

@@ -7,9 +7,9 @@ assignees: ''
 
 ---
 
-<!-- This issue tracker is only for technical issues related to Smoke.
+<!-- This issue tracker is only for technical issues related to Stone.
 
-General smoke questions and/or support requests are best directed to the Smoke Discord server at https://discord.gg/hjNUgWD
+General smoke questions and/or support requests are best directed to the Stone Discord server at https://discord.gg/hjNUgWD
 
 If the node is "stuck" during sync or giving "block checksum mismatch" errors, please ensure your hardware is stable by running memtest and observe CPU temperature with a load-test tool such as linpack before creating an issue! -->
 
@@ -29,7 +29,7 @@ If the node is "stuck" during sync or giving "block checksum mismatch" errors, p
 
 **System information**
 
-<!-- What version of Smoke are you using, where did you get it (website, self-compiled, etc)? -->
+<!-- What version of Stone are you using, where did you get it (website, self-compiled, etc)? -->
 
 <!-- What type of machine are you observing the error on (OS/CPU and disk type)? -->
 

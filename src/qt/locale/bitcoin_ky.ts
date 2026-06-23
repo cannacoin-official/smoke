@@ -39,7 +39,7 @@
     </message>
     <message>
         <source>Bitcoin</source>
-        <translation>Smoke</translation>
+        <translation>Stone</translation>
     </message>
     <message>
         <source>Wallet</source>

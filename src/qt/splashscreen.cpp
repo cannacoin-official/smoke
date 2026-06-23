@@ -48,7 +48,7 @@ SplashScreen::SplashScreen(Qt::WindowFlags f, const NetworkStyle *networkStyle) 
     QString copyrightTextBitcoin     = QChar(0xA9)+QString(" %1-%2 ").arg(2009).arg(COPYRIGHT_YEAR) + QString("The Bitcoin Core developers");
     QString copyrightTextBlackcoin   = QChar(0xA9)+QString(" %1-%2 ").arg(2014).arg(2018) + QString("The Blackcoin developers");
     QString copyrightTextBlackmore   = QChar(0xA9)+QString(" %1-%2 ").arg(2018).arg(COPYRIGHT_YEAR) + QString("The Blackcoin More developers");
-    QString copyrightTextSmoke   = QChar(0xA9)+QString(" %1 ").arg(2025) + QString("The Smoke developers");
+    QString copyrightTextStone   = QChar(0xA9)+QString(" %1 ").arg(2025) + QString("The Stone developers");
     // QString copyrightText   = QChar(0xA9)+QString(" %1-%2 ").arg(2009).arg(COPYRIGHT_YEAR) + QString::fromStdString(CopyrightHolders());
 
     QString titleAddText    = networkStyle->getTitleAddText();
@@ -74,13 +74,19 @@ SplashScreen::SplashScreen(Qt::WindowFlags f, const NetworkStyle *networkStyle) 
     QRect rGradient(QPoint(0,0), splashSize);
     pixPaint.fillRect(rGradient, gradient);
 
-    // draw the bitcoin icon, expected size of PNG: 1024x1024
-    QRect rectIcon(QPoint(-130,-102), QSize(430,430));
-
+    // draw the stone logo, centered with aspect ratio preserved
     const QSize requiredSize(1024,1024);
     QPixmap icon(networkStyle->getAppIcon().pixmap(requiredSize));
 
-    pixPaint.drawPixmap(rectIcon, icon);
+    // Scale logo to fit within the designated area while preserving aspect ratio
+    QSize logoArea(200*devicePixelRatio, 200*devicePixelRatio);
+    QPixmap scaledIcon = icon.scaled(logoArea, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+
+    // Center the logo in the left portion of the splash
+    int logoX = (splashSize.width()/devicePixelRatio - scaledIcon.width()/devicePixelRatio) / 4;
+    int logoY = (splashSize.height()/devicePixelRatio - scaledIcon.height()/devicePixelRatio) / 2;
+    QRect rectIcon(QPoint(logoX, logoY), scaledIcon.size()/devicePixelRatio);
+    pixPaint.drawPixmap(rectIcon, scaledIcon);
 
     // check font size and drawing with
     pixPaint.setFont(QFont(font, 33*fontFactor));
@@ -114,7 +120,7 @@ SplashScreen::SplashScreen(Qt::WindowFlags f, const NetworkStyle *networkStyle) 
         pixPaint.drawText(x,y,copyrightTextBitcoin);
         pixPaint.drawText(x,y+10,copyrightTextBlackcoin);
         pixPaint.drawText(x,y+20,copyrightTextBlackmore);
-        pixPaint.drawText(x,y+30,copyrightTextSmoke);
+        pixPaint.drawText(x,y+30,copyrightTextStone);
     }
 
     // draw additional text if special network

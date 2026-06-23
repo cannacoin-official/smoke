@@ -1,4 +1,4 @@
-// Copyright (c) 2014-2018 The Smoke Developers
+// Copyright (c) 2014-2018 The Stone Developers
 // Copyright (c) 2011-2013 The PPCoin developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
@@ -50,7 +50,7 @@ bool CheckStakeBlockTimestamp(int64_t nTimeBlock)
    return CheckCoinStakeTimestamp(nTimeBlock, nTimeBlock);
 }
 
-// Smoke kernel protocol v3
+// Stone kernel protocol v3
 // coinstake must meet hash target according to the protocol:
 // kernel (input 0) must meet the formula
 //     hash(nStakeModifier + txPrev.nTime + txPrev.vout.hash + txPrev.vout.n + nTime) < bnTarget * nWeight
@@ -201,7 +201,7 @@ bool CheckKernel(CBlockIndex* pindexPrev, unsigned int nBits, uint32_t nTime, co
         //found in cache
         const CStakeCache& stake = it->second;
         /*
-        // Smoke ToDo: check and enable this!
+        // Stone ToDo: check and enable this!
         if (CheckStakeKernelHash(pindexPrev, nBits, stake.blockFromTime, stake.amount, prevout, nTime)) {
             // Cache could potentially cause false positive stakes in the event of deep reorgs, so check without cache also
             return CheckKernel(pindexPrev, nBits, nTime, prevout);

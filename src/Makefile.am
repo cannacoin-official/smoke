@@ -85,11 +85,11 @@ TESTS =
 BENCHMARKS =
 
 if BUILD_BITCOIND
-  bin_PROGRAMS += smoked
+  bin_PROGRAMS += stoned
 endif
 
 if BUILD_BITCOIN_UTILS
-  bin_PROGRAMS += smoke-cli smoke-tx
+  bin_PROGRAMS += stone-cli stone-tx
 endif
 
 .PHONY: FORCE check-symbols check-security
@@ -208,7 +208,7 @@ obj/build.h: FORCE
 	  "$(abs_top_srcdir)"
 libbitcoin_util_a-clientversion.$(OBJEXT): obj/build.h
 
-# server: shared between smoked and smoke-qt
+# server: shared between stoned and stone-qt
 # Contains code accessing mempool and chain state that is meant to be separated
 # from wallet and gui code (see node/README.md). Shared code should go in
 # libbitcoin_common or libbitcoin_util libraries, instead.
@@ -262,7 +262,7 @@ libbitcoin_zmq_a_SOURCES = \
 endif
 
 
-# wallet: shared between smoked and smoke-qt, but only linked
+# wallet: shared between stoned and stone-qt, but only linked
 # when wallet enabled
 libbitcoin_wallet_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
 libbitcoin_wallet_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
@@ -364,7 +364,7 @@ libbitcoin_consensus_a_SOURCES = \
   utilstrencodings.h \
   version.h
 
-# common: shared between smoked, and smoke-qt and non-server tools
+# common: shared between stoned, and stone-qt and non-server tools
 libbitcoin_common_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
 libbitcoin_common_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 libbitcoin_common_a_SOURCES = \
@@ -427,7 +427,7 @@ libbitcoin_util_a_SOURCES += compat/glibc_compat.cpp
 AM_LDFLAGS += $(COMPAT_LDFLAGS)
 endif
 
-# cli: shared between smoke-cli and smoke-qt
+# cli: shared between stone-cli and stone-qt
 libbitcoin_cli_a_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
 libbitcoin_cli_a_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
 libbitcoin_cli_a_SOURCES = \
@@ -437,17 +437,17 @@ libbitcoin_cli_a_SOURCES = \
 nodist_libbitcoin_util_a_SOURCES = $(srcdir)/obj/build.h
 #
 
-# smoked binary #
-smoked_SOURCES = bitcoind.cpp
-smoked_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(LIBEVENT_CFLAGS)
-smoked_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-smoked_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+# stoned binary #
+stoned_SOURCES = bitcoind.cpp
+stoned_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(LIBEVENT_CFLAGS)
+stoned_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+stoned_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-smoked_SOURCES += bitcoind-res.rc
+stoned_SOURCES += bitcoind-res.rc
 endif
 
-smoked_LDADD = \
+stoned_LDADD = \
   $(LIBBITCOIN_SERVER) \
   $(LIBBITCOIN_WALLET) \
   $(LIBBITCOIN_COMMON) \
@@ -461,19 +461,19 @@ smoked_LDADD = \
   $(LIBMEMENV) \
   $(LIBSECP256K1)
   
-smoked_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
+stoned_LDADD += $(BOOST_LIBS) $(BDB_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(MINIUPNPC_LIBS) $(EVENT_PTHREADS_LIBS) $(EVENT_LIBS) $(ZMQ_LIBS)
 
-# smoke-cli binary #
-smoke_cli_SOURCES = bitcoin-cli.cpp
-smoke_cli_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(EVENT_CFLAGS)
-smoke_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-smoke_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+# stone-cli binary #
+stone_cli_SOURCES = bitcoin-cli.cpp
+stone_cli_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES) $(EVENT_CFLAGS)
+stone_cli_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+stone_cli_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-smoke_cli_SOURCES += bitcoin-cli-res.rc
+stone_cli_SOURCES += bitcoin-cli-res.rc
 endif
 
-smoke_cli_LDADD = \
+stone_cli_LDADD = \
   $(LIBBITCOIN_CLI) \
   $(LIBUNIVALUE) \
   $(LIBBITCOIN_UTIL) \
@@ -483,21 +483,21 @@ smoke_cli_LDADD = \
   $(LIBMEMENV) \
   $(LIBSECP256K1)
 
-smoke_cli_LDADD += $(BOOST_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(EVENT_LIBS)
+stone_cli_LDADD += $(BOOST_LIBS) $(SSL_LIBS) $(CRYPTO_LIBS) $(EVENT_LIBS)
 
-# smoke-tx binary #
-smoke_tx_SOURCES = \
+# stone-tx binary #
+stone_tx_SOURCES = \
   bitcoin-tx.cpp \
   timedatadummy.cpp
-smoke_tx_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
-smoke_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
-smoke_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
+stone_tx_CPPFLAGS = $(AM_CPPFLAGS) $(BITCOIN_INCLUDES)
+stone_tx_CXXFLAGS = $(AM_CXXFLAGS) $(PIE_FLAGS)
+stone_tx_LDFLAGS = $(RELDFLAGS) $(AM_LDFLAGS) $(LIBTOOL_APP_LDFLAGS) $(PTHREAD_FLAGS)
 
 if TARGET_WINDOWS
-smoke_tx_SOURCES += bitcoin-tx-res.rc
+stone_tx_SOURCES += bitcoin-tx-res.rc
 endif
 
-smoke_tx_LDADD = \
+stone_tx_LDADD = \
   $(LIBUNIVALUE) \
   $(LIBBITCOIN_COMMON) \
   $(LIBBITCOIN_UTIL) \
@@ -508,7 +508,7 @@ smoke_tx_LDADD = \
   $(LIBMEMENV) \
   $(LIBSECP256K1)
 
-smoke_tx_LDADD += $(BOOST_LIBS) $(CRYPTO_LIBS)
+stone_tx_LDADD += $(BOOST_LIBS) $(CRYPTO_LIBS)
 #
 
 # bitcoinconsensus library #

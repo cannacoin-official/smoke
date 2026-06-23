@@ -242,7 +242,7 @@ QString TransactionDesc::toHTML(CWallet *wallet, CWalletTx &wtx, TransactionReco
     strHTML += "<b>" + tr("Transaction ID") + ":</b> " + rec->getTxID() + "<br>";
     strHTML += "<b>" + tr("Output index") + ":</b> " + QString::number(rec->getOutputIndex()) + "<br>";
 
-    // Message from normal smoke:URI (smoke:123...?message=example)
+    // Message from normal stone:URI stone:123...?message=example)
     for (const std::pair<std::string, std::string> &r : wtx.vOrderForm)
     {
         if (r.first == "Message")

@@ -98,8 +98,8 @@ const int64_t nStartupTime = GetTime();
 
 using namespace std;
 
-const char * const BITCOIN_CONF_FILENAME = "smoke.conf";
-const char * const BITCOIN_PID_FILENAME = "smoked.pid";
+const char * const BITCOIN_CONF_FILENAME = "stone.conf";
+const char * const BITCOIN_PID_FILENAME = "stoned.pid";
 
 map<string, string> mapArgs;
 map<string, vector<string> > mapMultiArgs;
@@ -434,7 +434,7 @@ static std::string FormatException(const std::exception* pex, const char* pszThr
     char pszModule[MAX_PATH] = "";
     GetModuleFileNameA(NULL, pszModule, sizeof(pszModule));
 #else
-    const char* pszModule = "smoke";
+    const char* pszModule = "stone";
 #endif
     if (pex)
         return strprintf(
@@ -454,13 +454,13 @@ void PrintExceptionContinue(const std::exception* pex, const char* pszThread)
 boost::filesystem::path GetDefaultDataDir()
 {
     namespace fs = boost::filesystem;
-    // Windows < Vista: C:\Documents and Settings\Username\Application Data\Smoke
-    // Windows >= Vista: C:\Users\Username\AppData\Roaming\Smoke
-    // Mac: ~/Library/Application Support/Smoke
-    // Unix: ~/.smoke
+    // Windows < Vista: C:\Documents and Settings\Username\Application Data\Stone
+    // Windows >= Vista: C:\Users\Username\AppData\Roaming\Stone
+    // Mac: ~/Library/Application Support/Stone
+    // Unix: ~/.stone
 #ifdef WIN32
     // Windows
-    return GetSpecialFolderPath(CSIDL_APPDATA) / "Smoke";
+    return GetSpecialFolderPath(CSIDL_APPDATA) / "Stone";
 #else
     fs::path pathRet;
     char* pszHome = getenv("HOME");
@@ -470,10 +470,10 @@ boost::filesystem::path GetDefaultDataDir()
         pathRet = fs::path(pszHome);
 #ifdef MAC_OSX
     // Mac
-    return pathRet / "Library/Application Support/Smoke";
+    return pathRet / "Library/Application Support/Stone";
 #else
     // Unix
-    return pathRet / ".smoke";
+    return pathRet / ".stone";
 #endif
 #endif
 }
@@ -817,7 +817,7 @@ std::string CopyrightHolders(const std::string& strPrefix)
         strPrefix + "The Bitcoin Core developers" +
         "\n" + strPrefix + "The Blackcoin developers" +
         "\n" + strPrefix + "The Blackcoin More developers";
-        "\n" + strPrefix + "Smoke developers";
+        "\n" + strPrefix + "Stone developers";
 
     return strCopyrightHolders;
 }

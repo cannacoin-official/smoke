@@ -549,11 +549,11 @@ UniValue dumpprivkey(const UniValue& params, bool fHelp)
     
     if (fHelp || params.size() != 1)
         throw runtime_error(
-            "dumpprivkey \"smokeaddress\"\n"
-            "\nReveals the private key corresponding to 'smokeaddress'.\n"
+            "dumpprivkey \"stoneaddress\"\n"
+            "\nReveals the private key corresponding to 'stoneaddress'.\n"
             "Then the importprivkey can be used with this output\n"
             "\nArguments:\n"
-            "1. \"smokeaddress\"   (string, required) The smoke address for the private key\n"
+            "1. \"stoneaddress\"   (string, required) The stone address for the private key\n"
             "\nResult:\n"
             "\"key\"                (string) The private key\n"
             "\nExamples:\n"

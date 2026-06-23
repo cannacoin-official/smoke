@@ -16,14 +16,14 @@ BEGIN
     BEGIN
         BLOCK "040904E4" // U.S. English - multilingual (hex)
         BEGIN
-            VALUE "CompanyName",        "Smoke"
-            VALUE "FileDescription",    "smoke-tx (CLI Smoke transaction editor utility)"
+            VALUE "CompanyName",        "Stone"
+            VALUE "FileDescription",    "stone-tx (CLI Smoke transaction editor utility)"
             VALUE "FileVersion",        VER_FILEVERSION_STR
-            VALUE "InternalName",       "smoke-tx"
+            VALUE "InternalName",       "stone-tx"
             VALUE "LegalCopyright",     COPYRIGHT_STR
             VALUE "LegalTrademarks1",   "Distributed under the MIT software license, see the accompanying file COPYING or http://www.opensource.org/licenses/mit-license.php."
-            VALUE "OriginalFilename",   "smoke-tx.exe"
-            VALUE "ProductName",        "smoke-tx"
+            VALUE "OriginalFilename",   "stone-tx.exe"
+            VALUE "ProductName",        "stone-tx"
             VALUE "ProductVersion",     VER_PRODUCTVERSION_STR
         END
     END

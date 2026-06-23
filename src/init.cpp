@@ -143,7 +143,7 @@ bool ShutdownRequested()
 /**
  * This is a minimally invasive approach to shutdown on LevelDB read errors from the
  * chainstate, while keeping user interface out of the common library, which is shared
- * between smoked, and smoke-qt and non-server tools.
+ * between stoned, and stone-qt and non-server tools.
 */
 class CCoinsViewErrorCatcher : public CCoinsViewBacked
 {
@@ -191,7 +191,7 @@ void Shutdown()
     /// for example if the data directory was found to be locked.
     /// Be sure that anything that writes files or flushes caches only does this if the respective
     /// module was initialized.
-    RenameThread("smoke-shutoff");
+    RenameThread("stone-shutoff");
     mempool.AddTransactionsUpdated(1);
 
     StopHTTPRPC();
@@ -494,7 +494,7 @@ std::string HelpMessage(HelpMessageMode mode)
 
 std::string LicenseInfo()
 {
-    const std::string URL_SOURCE_CODE = "<https://github.com/grasshaussoftware/smoke>";
+    const std::string URL_SOURCE_CODE = "<https://github.com/cannacoin-official/cannacoin-stone>";
     const std::string URL_WEBSITE = "<https://cannacoin.org/>";
     // todo: remove urls from translations on next change
 
@@ -505,9 +505,9 @@ std::string LicenseInfo()
            "\n" +
            FormatParagraph(strprintf("Copyright (C) %i-%i The Blackcoin More Developers", 2018, COPYRIGHT_YEAR)) + "\n" +
            "\n" +
-           FormatParagraph(strprintf("Copyright (C) %i The Smoke Developers", 2025)) + "\n" +
+           FormatParagraph(strprintf("Copyright (C) %i The Stone Developers", 2025)) + "\n" +
            "\n" +
-           FormatParagraph(strprintf(_("Please contribute if you find Smoke useful. "
+           FormatParagraph(strprintf(_("Please contribute if you find Stone useful. "
                        "Visit %s for further information about the software."),
                URL_WEBSITE)) +
            "\n" +
@@ -607,7 +607,7 @@ void CleanupBlockRevFiles()
 void ThreadImport(std::vector<boost::filesystem::path> vImportFiles)
 {
     const CChainParams& chainparams = Params();
-    RenameThread("smoke-loadblk");
+    RenameThread("stone-loadblk");
     CImportingNow imp;
 
     // -reindex
@@ -795,7 +795,7 @@ void InitLogging()
     fLogIPs = GetBoolArg("-logips", DEFAULT_LOGIPS);
 
     LogPrintf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
-    LogPrintf("Smoke More version %s\n", FormatFullVersion());
+    LogPrintf("Stone version %s\n", FormatFullVersion());
 }
 
 /** Initialize bitcoin.

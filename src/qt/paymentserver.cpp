@@ -48,14 +48,14 @@
 #endif
 
 const int BITCOIN_IPC_CONNECT_TIMEOUT = 1000; // milliseconds
-const QString BITCOIN_IPC_PREFIX("smoke:");
+const QString BITCOIN_IPC_PREFIX("stone:");
 // BIP70 payment protocol messages
 const char* BIP70_MESSAGE_PAYMENTACK = "PaymentACK";
 const char* BIP70_MESSAGE_PAYMENTREQUEST = "PaymentRequest";
 // BIP71 payment protocol media types
-const char* BIP71_MIMETYPE_PAYMENT = "application/smoke-payment";
-const char* BIP71_MIMETYPE_PAYMENTACK = "application/smoke-paymentack";
-const char* BIP71_MIMETYPE_PAYMENTREQUEST = "application/smoke-paymentrequest";
+const char* BIP71_MIMETYPE_PAYMENT = "applicatio./stone-payment";
+const char* BIP71_MIMETYPE_PAYMENTACK = "applicatio./stone-paymentack";
+const char* BIP71_MIMETYPE_PAYMENTREQUEST = "applicatio./stone-paymentrequest";
 // BIP70 max payment request size in bytes (DoS protection)
 const qint64 BIP70_MAX_PAYMENTREQUEST_SIZE = 50000;
 
@@ -360,7 +360,7 @@ PaymentServer::PaymentServer(QObject* parent, bool startLocalServer) :
     GOOGLE_PROTOBUF_VERIFY_VERSION;
 
     // Install global event filter to catch QFileOpenEvents
-    // on Mac: sent when you click smoke: links
+    // on Mac: sent when you click stone: links
     // other OSes: helpful when dealing with payment request files
     if (parent)
         parent->installEventFilter(this);
@@ -393,7 +393,7 @@ PaymentServer::~PaymentServer()
 }
 
 //
-// OSX-specific way of handling smoke: URIs and PaymentRequest mime types.
+// OSX-specific way of handling stone: URIs and PaymentRequest mime types.
 // Also used by paymentservertests.cpp and when opening a payment request file
 // via "Open URI..." menu entry.
 //
@@ -419,7 +419,7 @@ void PaymentServer::initNetManager()
     if (netManager != NULL)
         delete netManager;
 
-    // netManager is used to fetch paymentrequests given in smoke: URIs
+    // netManager is used to fetch paymentrequests given in stone: URIs
     netManager = new QNetworkAccessManager(this);
 
     QNetworkProxy proxy;
@@ -517,14 +517,14 @@ void PaymentServer::handleURIOrFile(const QString &s)
         return;
     }
 
-    // smoke: CashAddr URI
+    // stone: CashAddr URI
     QString schemeCash = GUIUtil::bitcoinURIScheme(Params(), true);
     if (handleURI(schemeCash, s))
     {
         return;
     }
 
-    // smoke: Legacy URI
+    // stone: Legacy URI
     QString schemeLegacy = GUIUtil::bitcoinURIScheme(Params(), false);
     if (handleURI(schemeLegacy, s))
     {

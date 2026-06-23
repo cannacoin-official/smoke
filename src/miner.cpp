@@ -579,7 +579,7 @@ void ThreadStakeMiner(CWallet *pwallet, const CChainParams& chainparams)
     LogPrintf("Staking started\n");
 
     // Make this thread recognisable as the mining thread
-    RenameThread("smoke-miner");
+    RenameThread("stone-miner");
 
     CReserveKey reservekey(pwallet);
 

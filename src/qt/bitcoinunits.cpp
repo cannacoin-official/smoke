@@ -40,9 +40,9 @@ QString BitcoinUnits::name(int unit)
 {
     switch(unit)
     {
-    case BTC: return QString("SMOKE");
-    case mBTC: return QString("mSMOKE");
-    case uBTC: return QString::fromUtf8("μSMOKE");
+    case BTC: return QString("STONE");
+    case mBTC: return QString("mSTONE");
+    case uBTC: return QString::fromUtf8("μSTONE");
     default: return QString("???");
     }
 }
@@ -51,9 +51,9 @@ QString BitcoinUnits::description(int unit)
 {
     switch(unit)
     {
-    case BTC: return QString("Smokes");
-    case mBTC: return QString("Milli-Smokes (1 / 1" THIN_SP_UTF8 "000)");
-    case uBTC: return QString("Micro-Smokes (1 / 1" THIN_SP_UTF8 "000" THIN_SP_UTF8 "000)");
+    case BTC: return QString("Stones");
+    case mBTC: return QString("Milli-Stones (1 / 1" THIN_SP_UTF8 "000)");
+    case uBTC: return QString("Micro-Stones (1 / 1" THIN_SP_UTF8 "000" THIN_SP_UTF8 "000)");
     default: return QString("???");
     }
 }

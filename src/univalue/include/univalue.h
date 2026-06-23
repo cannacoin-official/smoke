@@ -181,11 +181,11 @@ public:
     enum VType type() const { return getType(); }
     bool push_back(std::pair<std::string,UniValue> pear) {
         return pushKV(pear.first, pear.second);
-    } //ToDo Smoke needs this
+    } //ToDo Stone needs this
     friend const UniValue& find_value( const UniValue& obj, const std::string& name);
 };
 
-// ToDo Smoke needs this
+// ToDo Stone needs this
 // The following were added for compatibility with json_spirit.
 // Most duplicate other methods, and should be removed.
 //

@@ -820,7 +820,7 @@ bool CWallet::CreateCoinStake(const CKeyStore& keystore, unsigned int nBits, int
         }
     }
 
-    // Smoke: Donate to dev fund (or not)
+    // Stone: Donate to dev fund (or not)
     if (nDonationPercentage > 0) {
 
         CAmount nDevCredit = 0;

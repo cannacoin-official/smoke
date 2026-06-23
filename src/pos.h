@@ -1,4 +1,4 @@
-// Copyright (c) 2014-2018 The Smoke Developers
+// Copyright (c) 2014-2018 The Stone Developers
 // Copyright (c) 2011-2013 The PPCoin developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
@@ -6,8 +6,8 @@
 // Stake cache by Qtum
 // Copyright (c) 2016-2018 The Qtum developers
 
-#ifndef SMOKE_POS_H
-#define SMOKE_POS_H
+#ifndef STONE_POS_H
+#define STONE_POS_H
 
 #include <chain.h>
 #include <primitives/transaction.h>
@@ -43,4 +43,4 @@ bool CheckStakeKernelHash(const CBlockIndex* pindexPrev, unsigned int nBits, uin
 bool CheckProofOfStake(CBlockIndex* pindexPrev, const CTransaction& tx, unsigned int nBits, CValidationState& state, unsigned int nTimeTx);
 void CacheKernel(std::map<COutPoint, CStakeCache>& cache, const COutPoint& prevout, CBlockIndex* pindexPrev);
 bool VerifySignature(const CTransaction& txFrom, const CTransaction& txTo, unsigned int nIn, unsigned int flags, int nHashType);
-#endif // SMOKE_POS_H
+#endif // STONE_POS_H
