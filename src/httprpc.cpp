@@ -24,6 +24,9 @@
 /** WWW-Authenticate to present with 401 Unauthorized response */
 static const char* WWW_AUTH_HEADER_DATA = "Basic realm=\"jsonrpc\"";
 
+/** Maximum size of RPC request body (16 MB) */
+static const size_t MAX_RPC_BODY_SIZE = 16 * 1024 * 1024;
+
 /** Simple one-shot callback timer to be used by the RPC mechanism to e.g.
  * re-lock the wellet.
  */
@@ -163,9 +166,10 @@ static bool HTTPReq_JSONRPC(HTTPRequest* req, const std::string &)
         LogPrintf("ThreadRPCServer incorrect password attempt from %s\n", req->GetPeer().ToString());
 
         /* Deter brute-forcing
+           Increased delay to 2000ms to make brute-force attacks impractical.
            If this results in a DoS the user really
            shouldn't have their RPC port exposed. */
-        MilliSleep(250);
+        MilliSleep(2000);
 
         req->WriteHeader("WWW-Authenticate", WWW_AUTH_HEADER_DATA);
         req->WriteReply(HTTP_UNAUTHORIZED);
@@ -175,8 +179,13 @@ static bool HTTPReq_JSONRPC(HTTPRequest* req, const std::string &)
     JSONRequest jreq;
     try {
         // Parse request
+        std::string strBody = req->ReadBody();
+        if (strBody.size() > MAX_RPC_BODY_SIZE) {
+            req->WriteReply(HTTP_BAD_REQUEST, "Request body too large");
+            return false;
+        }
         UniValue valRequest;
-        if (!valRequest.read(req->ReadBody()))
+        if (!valRequest.read(strBody))
             throw JSONRPCError(RPC_PARSE_ERROR, "Parse error");
 
         std::string strReply;

@@ -1254,10 +1254,13 @@ bool AppInit2(Config& config, boost::thread_group& threadGroup, CScheduler& sche
     }
 
     nDonationPercentage = GetArg("-donatetodevfund", DEFAULT_DONATION_PERCENTAGE);
-    if (nDonationPercentage < 0)
+    if (nDonationPercentage < 0) {
+        LogPrintf("WARNING: -donatetodevfund value %d is below minimum, clamping to 0\n", nDonationPercentage);
         nDonationPercentage = 0;
-    else if (nDonationPercentage > 95)
+    } else if (nDonationPercentage > 95) {
+        LogPrintf("WARNING: -donatetodevfund value %d exceeds maximum, clamping to 95\n", nDonationPercentage);
         nDonationPercentage = 95;
+    }
 #endif
 
     BOOST_FOREACH(const std::string& strDest, mapMultiArgs["-seednode"])
