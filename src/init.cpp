@@ -10,6 +10,7 @@
 #include "init.h"
 
 #include "addrman.h"
+#include "ordinals/ordinals.h"
 #include "amount.h"
 #include "chain.h"
 #include "chainparams.h"
@@ -488,6 +489,13 @@ std::string HelpMessage(HelpMessageMode mode)
     strUsage += HelpMessageOpt("-reservebalance=<amount>", _("Keep the specified amount of coins available for spending at all times (default: 0)"));
     strUsage += HelpMessageOpt("-donatetodevfund=<n>", strprintf(_("Donate the specified percentage of staking rewards to the dev fund (default: %u)"), DEFAULT_DONATION_PERCENTAGE));
 #endif
+
+    strUsage += HelpMessageGroup(_("Ordinals options:"));
+    strUsage += HelpMessageOpt("-enableordinals", _("Enable the ordinals subsystem (default: 0)"));
+    strUsage += HelpMessageOpt("-enableordinalindexer", _("Enable ordinal indexing (requires -enableordinals, default: 0)"));
+    strUsage += HelpMessageOpt("-enableinscriptions", _("Enable inscription creation and transfer (requires -enableordinals, default: 0)"));
+    strUsage += HelpMessageOpt("-enableraritytracking", _("Enable rarity tier classification (requires -enableordinals, default: 0)"));
+    strUsage += HelpMessageOpt("-ordinalindexerbackend=<backend>", _("Ordinal indexer backend type (default: leveldb)"));
 
     return strUsage;
 }
@@ -1262,6 +1270,9 @@ bool AppInit2(Config& config, boost::thread_group& threadGroup, CScheduler& sche
         nDonationPercentage = 95;
     }
 #endif
+
+    // Initialize ordinals configuration (feature flags)
+    ordinals::gOrdinalConfig.LoadFromArgs();
 
     BOOST_FOREACH(const std::string& strDest, mapMultiArgs["-seednode"])
         AddOneShot(strDest);
